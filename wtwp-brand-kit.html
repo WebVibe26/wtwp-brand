@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WTWP Brand Identity Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,600;1,6..96,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── tokens ── */
+:root{
+  --porcelain:#FAF8F4;
+  --ink:#1B1611;
+  --oxblood:#6E1E2B;
+  --oxblood-deep:#54141F;
+  --champagne:#E7DCC9;
+  --stone:#8A8178;
+  --rose:#C9808D;
+  --display:"Bodoni Moda",Didot,"Times New Roman",serif;
+  --body:"Outfit",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--porcelain);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.65;font-size:16px}
+a{color:inherit;text-decoration:none}
+
+/* ── layout ── */
+.page{max-width:960px;margin:0 auto;padding:0 32px 120px}
+.rule{border:none;border-top:1px solid rgba(27,22,17,.15);margin:0}
+.double-rule{height:8px;border-top:3px double rgba(27,22,17,.3);margin:72px 0 64px}
+.section{padding:72px 0 0}
+.eyebrow{font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--oxblood)}
+.section-num{font-family:var(--display);font-style:italic;font-size:13px;color:var(--stone);letter-spacing:.06em}
+
+/* ── cover ── */
+.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;padding:64px 0 48px;border-bottom:3px double rgba(27,22,17,.3)}
+.cover-top{display:flex;justify-content:space-between;align-items:flex-start}
+.cover-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--stone)}
+.wordmark-xl{font-family:var(--display);font-weight:700;font-size:clamp(52px,8vw,96px);line-height:1.01;letter-spacing:-.01em;margin-top:auto}
+.wordmark-xl em{font-style:italic;font-weight:400}
+.tagline-xl{font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.38em;text-transform:uppercase;color:var(--oxblood);margin-top:18px}
+.cover-meta{display:flex;gap:40px;font-size:12px;color:var(--stone);letter-spacing:.1em;text-transform:uppercase}
+
+/* ── mark section ── */
+.mark-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px}
+.mark-cell{padding:40px 36px;border:1px solid rgba(27,22,17,.12);background:#fff}
+.mark-cell:hover{background:var(--porcelain)}
+.mark-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:24px}
+.mark-primary{font-family:var(--display);font-weight:700;font-size:36px;line-height:1.08}
+.mark-lockup{display:flex;flex-direction:column;gap:8px}
+.mark-lockup .m-name{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.08}
+.mark-lockup .m-tag{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--oxblood);font-weight:500}
+.mark-abbrev{font-family:var(--display);font-weight:700;font-size:64px;line-height:1;color:var(--ink)}
+.mark-icon{width:80px;height:80px;background:var(--oxblood);display:flex;align-items:center;justify-content:center}
+.mark-icon span{font-family:var(--display);font-weight:700;font-size:32px;color:#fff;letter-spacing:-.02em}
+.mark-cell.dark{background:var(--ink)}
+.mark-cell.dark .mark-label{color:rgba(250,248,244,.5)}
+.mark-cell.dark .m-name{color:var(--porcelain)}
+.mark-cell.dark .m-tag{color:var(--champagne)}
+.mark-cell.oxblood{background:var(--oxblood)}
+.mark-cell.oxblood .mark-label{color:rgba(250,248,244,.6)}
+.mark-cell.oxblood .m-name{color:#fff}
+.mark-cell.oxblood .m-tag{color:var(--champagne)}
+
+/* ── colour palette ── */
+.palette-row{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-top:40px;border:1px solid rgba(27,22,17,.12)}
+.swatch{cursor:pointer;position:relative;transition:transform .2s}
+.swatch:hover{z-index:2;transform:scaleY(1.03)}
+.swatch-chip{height:180px}
+.swatch-info{padding:18px 14px 20px;background:#fff;border-top:1px solid rgba(27,22,17,.1)}
+.swatch-name{font-size:12px;font-weight:500;display:block;margin-bottom:4px}
+.swatch-hex{font-size:13px;font-family:monospace;color:var(--stone);letter-spacing:.04em}
+.swatch-use{font-size:10px;color:var(--stone);margin-top:6px;line-height:1.4}
+.copy-toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--porcelain);padding:12px 24px;font-size:13px;letter-spacing:.08em;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:100}
+.copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── typography specimens ── */
+.type-block{padding:40px 0;border-bottom:1px solid rgba(27,22,17,.1)}
+.type-block:last-child{border-bottom:none}
+.type-meta{display:flex;gap:32px;margin-bottom:28px;font-size:12px;color:var(--stone)}
+.type-meta strong{color:var(--ink);font-weight:500}
+.specimen-h1{font-family:var(--display);font-weight:600;font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.01em}
+.specimen-h2{font-family:var(--display);font-weight:600;font-size:46px;line-height:1.1}
+.specimen-italic{font-family:var(--display);font-style:italic;font-weight:400;font-size:32px;line-height:1.35;color:var(--stone)}
+.specimen-body{font-family:var(--body);font-weight:300;font-size:17px;line-height:1.65;max-width:560px;margin-top:12px}
+.specimen-label{font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--oxblood);margin-top:20px}
+.specimen-nav{font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.specimen-btn{display:inline-block;font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:13px 28px;background:var(--oxblood);color:#fff;margin-top:16px}
+.type-scale{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.scale-row{display:flex;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid rgba(27,22,17,.07)}
+.scale-row:last-child{border-bottom:none}
+.scale-size{font-size:11px;color:var(--stone);font-family:monospace;min-width:64px}
+
+/* ── brand elements ── */
+.element-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.element-cell{border:1px solid rgba(27,22,17,.12);padding:32px}
+.element-title{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:20px}
+.demo-double-rule{border:none;border-top:3px double var(--ink);margin:12px 0}
+.demo-eyebrow{font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--oxblood)}
+.demo-mark{font-size:28px;color:var(--oxblood)}
+.demo-numerals{font-family:var(--display);font-style:italic;font-size:22px;color:var(--oxblood);display:flex;gap:20px}
+.demo-champagne-bar{height:4px;background:var(--champagne);margin:8px 0}
+
+/* ── voice section ── */
+.voice-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:40px}
+.voice-cell{padding:32px 28px;background:#fff;border:1px solid rgba(27,22,17,.1)}
+.voice-word{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.1;margin-top:10px}
+.voice-copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:24px}
+.voice-copy-cell{padding:24px;border:1px solid rgba(27,22,17,.1)}
+.voice-copy-cell.say{background:#fff}
+.voice-copy-cell.dont{background:rgba(110,30,43,.04)}
+.voice-col-head{font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;margin-bottom:14px}
+.voice-col-head.say{color:var(--oxblood)}
+.voice-col-head.dont{color:var(--stone)}
+.voice-copy-cell ul{list-style:none}
+.voice-copy-cell li{font-size:14px;padding:7px 0;border-bottom:1px solid rgba(27,22,17,.08);color:var(--stone)}
+.voice-copy-cell.say li{color:var(--ink)}
+.voice-copy-cell li:last-child{border-bottom:none}
+.voice-copy-cell li::before{margin-right:8px}
+.voice-copy-cell.say li::before{content:"✦";color:var(--oxblood);font-size:10px}
+.voice-copy-cell.dont li::before{content:"—";color:var(--stone)}
+
+/* ── social media specs ── */
+.social-intro{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.platform-card{border:1px solid rgba(27,22,17,.12);padding:0;overflow:hidden}
+.platform-card-head{background:var(--ink);color:var(--porcelain);padding:14px 16px}
+.platform-card-head .p-name{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.platform-preview{display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(27,22,17,.03)}
+.format-rect{background:var(--oxblood);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;max-width:100%}
+.format-rect span{font-size:9px;color:rgba(255,255,255,.75);letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.format-rect strong{font-size:11px;color:#fff;font-weight:600;text-align:center}
+.platform-body{padding:16px}
+.platform-body table{width:100%;border-collapse:collapse;font-size:13px}
+.platform-body td{padding:5px 0;vertical-align:top}
+.platform-body td:first-child{color:var(--stone);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding-right:12px;white-space:nowrap}
+.platform-body td:last-child{font-weight:500}
+.platform-card.wide{grid-column:1/-1}
+.platform-card.span2{grid-column:span 2}
+
+/* ── canva guide ── */
+.steps{margin-top:40px;counter-reset:step}
+.step{display:grid;grid-template-columns:56px 1fr;gap:0;border-bottom:1px solid rgba(27,22,17,.1);padding:28px 0;counter-increment:step}
+.step-num{font-family:var(--display);font-style:italic;font-size:26px;color:var(--oxblood);padding-top:2px}
+.step-body h3{font-family:var(--display);font-weight:600;font-size:20px;margin-bottom:8px}
+.step-body p{font-size:14.5px;color:var(--stone);max-width:580px}
+.step-body .step-detail{margin-top:14px;padding:16px 20px;background:#fff;border-left:2px solid var(--champagne);font-size:13.5px;color:var(--ink)}
+.step-detail code{font-family:monospace;background:rgba(27,22,17,.06);padding:2px 6px;font-size:13px}
+.color-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(27,22,17,.1);background:#fff;font-size:12px}
+.chip-dot{width:16px;height:16px;flex-shrink:0}
+.chip-hex{font-family:monospace;color:var(--stone);font-size:11px}
+
+/* ── scale upload guide ── */
+.upload-steps{margin-top:40px}
+.upload-step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid rgba(27,22,17,.1);align-items:flex-start}
+.upload-num{width:32px;height:32px;background:var(--oxblood);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;margin-top:2px}
+.upload-step p{font-size:14.5px;color:var(--stone)}
+.upload-step p strong{color:var(--ink)}
+.upload-note{margin-top:28px;padding:20px 24px;border:1px solid var(--champagne);background:rgba(231,220,201,.15);font-size:14px}
+.upload-note strong{color:var(--oxblood);display:block;margin-bottom:4px}
+
+/* ── do / dont ── */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px}
+.rules-col{padding:32px}
+.rules-col.do{background:#fff}
+.rules-col.dont{background:rgba(110,30,43,.03)}
+.rules-col h3{font-family:var(--display);font-weight:600;font-size:22px;margin-bottom:20px}
+.rules-col.do h3{color:var(--ink)}
+.rules-col.dont h3{color:var(--stone)}
+.rules-col ul{list-style:none}
+.rules-col li{padding:10px 0;border-bottom:1px solid rgba(27,22,17,.08);font-size:15px}
+.rules-col li::before{margin-right:10px}
+.rules-col.do li::before{content:"✦";color:var(--oxblood);font-size:11px}
+.rules-col.dont li::before{content:"✕";color:var(--stone);font-size:11px}
+
+/* ── footer ── */
+.kit-footer{margin-top:80px;padding-top:32px;border-top:3px double rgba(27,22,17,.2);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--stone);letter-spacing:.1em;text-transform:uppercase}
+.kit-footer .logo{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);letter-spacing:0;text-transform:none}
+
+/* ── print ── */
+@media print{
+  .copy-toast{display:none}
+  .page{max-width:100%;padding:0 24px}
+  .double-rule{margin:40px 0 36px}
+  .section{padding:48px 0 0}
+}
+@media (max-width:700px){
+  .mark-grid,.voice-copy-grid,.rules-grid{grid-template-columns:1fr}
+  .palette-row{grid-template-columns:repeat(4,1fr)}
+  .platform-grid{grid-template-columns:1fr}
+  .platform-card.span2,.platform-card.wide{grid-column:1}
+  .element-grid,.voice-grid,.social-intro{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="toast" class="copy-toast">Copied to clipboard</div>
+
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-top">
+      <span class="cover-label">Brand Identity Guidelines</span>
+      <span class="cover-label">Version 1.0 &nbsp;·&nbsp; 2026</span>
+    </div>
+    <div>
+      <p class="eyebrow" style="margin-bottom:28px">What To Wear Post</p>
+      <div class="wordmark-xl">What To<br><em>Wear Post</em></div>
+      <div class="tagline-xl">The Online Fashion Newspaper</div>
+    </div>
+    <div class="cover-meta">
+      <span>Confidence · Practicality · Accessibility · Integrity · Excellence</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: THE MARK -->
+  <div class="section">
+    <div class="double-rule"></div>
+    <span class="section-num">01 /</span>&nbsp;&nbsp;<span class="eyebrow">The Mark</span>
+    <p style="margin-top:16px;color:var(--stone);font-size:15px;max-width:540px">The wordmark is the primary brand identifier. Always use the full name in Bodoni Moda. Never stretch, rotate, or recolour outside the approved palette.</p>
+    <div class="mark-grid">
+      <div class="mark-cell">
+        <div class="mark-label">Primary — Light background</div>
+        <div class="mark-lockup">
+          <div class="m-name">What To Wear Post</div>
+          <div class="m-tag">The Online Fashion Newspaper</div>
+        </div>
+      </div>
+      <div class="mark-cell dark">
+        <div class="mark-label">Reversed — Dark background</div>
+        <div class="mark-lockup">
+          <div class="m-name">What To Wear Post</div>
+          <div class="m-tag">The Online Fashion Newspaper</div>
+        </div>
+      </div>
+      <div class="mark-cell oxblood">
+        <div class="mark-label">Brand colour — Oxblood</div>
+        <div class="mark-lockup">
+          <div class="m-name">What To Wear Post</div>
+          <div class="m-tag">The Online Fashion Newspaper</div>
+        </div>
+      </div>
+      <div class="mark-cell" style="display:flex;gap:40px;align-items:center">
+        <div>
+          <div class="mark-label">Abbreviated mark</div>
+          <div class="mark-abbrev">WTWP</div>
+        </div>
+        <div>
+          <div class="mark-label">Icon mark</div>
+          <div class="mark-icon"><span>W</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: COLOUR SYSTEM -->
+  <div class="section">
+    <div class="double-rule"></div>
+    <span class="section-num">02 /</span>&nbsp;&nbsp;<span class="eyebrow">Colour System</span>
+    <p style="margin-top:16px;color:var(--stone);font-size:15px;max-width:540px">Seven colours cover every use case. Click any swatch to copy the hex code. Oxblood is the primary action and accent colour — use it with intention, not saturation.</p>
+    <div class="palette-row">
+      <div class="swatch" onclick="copyHex('#FAF8F4','Porcelain')">
+        <div class="swatch-chip" style="background:#FAF8F4;border-bottom:1px solid rgba(27,22,17,.1)"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Porcelain</span>
+          <span class="swatch-hex">#FAF8F4</span>
+          <div class="swatch-use">Primary background. All pages, cards, hero.</div>
+        </div>
+      </div>
+      <div class="swatch" onclick="copyHex('#1B1611','Ink')">
+        <div class="swatch-chip" style="background:#1B1611"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Ink</span>
+          <span class="swatch-hex">#1B1611</span>
+          <div class="swatch-use">Primary text. Footer bg. Dark nav.</div>
+        </div>
+      </div>
+      <div class="swatch" onclick="copyHex('#6E1E2B','Oxblood')">
+        <div class="swatch-chip" style="background:#6E1E2B"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Oxblood</span>
+          <span class="swatch-hex">#6E1E2B</span>
+          <div class="swatch-use">Brand accent. Buttons, eyebrows, links, CTAs.</div>
+        </div>
+      </div>
+      <div class="swatch" onclick="copyHex('#54141F','Oxblood Deep')">
+        <div class="swatch-chip" style="background:#54141F"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Oxblood Deep</span>
+          <span class="swatch-hex">#54141F</span>
+          <div class="swatch-use">Hover state for Oxblood buttons & links.</div>
+        </div>
+      </div>
+      <div class="swatch" onclick="copyHex('#E7DCC9','Champagne')">
+        <div class="swatch-chip" style="background:#E7DCC9"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Champagne</span>
+          <span class="swatch-hex">#E7DCC9</span>
+          <div class="swatch-use">Secondary accent. Borders, highlights, tags on dark.</div>
+        </div>
+      </div>
+      <div class="swatch" onclick="copyHex('#8A8178','Stone')">
+        <div class="swatch-chip" style="background:#8A8178"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Stone</span>
+          <span class="swatch-hex">#8A8178</span>
+          <div class="swatch-use">Muted text. Captions, sub-labels, meta.</div>
+        </div>
+      </div>
+      <div class="swatch" onclick="copyHex('#C9808D','Rose')">
+        <div class="swatch-chip" style="background:#C9808D"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Rose</span>
+          <span class="swatch-hex">#C9808D</span>
+          <div class="swatch-use">Dark mode accent text only. Never use on light backgrounds.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colour combinations -->
+    <p class="eyebrow" style="margin-top:40px">Approved colour combinations</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:16px">
+      <div style="padding:24px;background:#FAF8F4;border:1px solid rgba(27,22,17,.12)">
+        <div style="font-size:10px;color:var(--stone);text-transform:uppercase;letter-spacing:.2em;margin-bottom:10px">Primary</div>
+        <div style="font-family:var(--display);font-size:20px;color:#1B1611">Ink on Porcelain</div>
+        <div style="font-size:11px;color:#8A8178;margin-top:6px">Body text, headings</div>
+      </div>
+      <div style="padding:24px;background:#1B1611">
+        <div style="font-size:10px;color:rgba(250,248,244,.5);text-transform:uppercase;letter-spacing:.2em;margin-bottom:10px">Reversed</div>
+        <div style="font-family:var(--display);font-size:20px;color:#FAF8F4">Porcelain on Ink</div>
+        <div style="font-size:11px;color:rgba(250,248,244,.5);margin-top:6px">Footer, dark sections</div>
+      </div>
+      <div style="padding:24px;background:#6E1E2B">
+        <div style="font-size:10px;color:rgba(250,248,244,.6);text-transform:uppercase;letter-spacing:.2em;margin-bottom:10px">Brand</div>
+        <div style="font-family:var(--display);font-size:20px;color:#fff">White on Oxblood</div>
+        <div style="font-size:11px;color:rgba(250,248,244,.6);margin-top:6px">Buttons, CTA blocks</div>
+      </div>
+      <div style="padding:24px;background:#FAF8F4;border:1px solid rgba(27,22,17,.12)">
+        <div style="font-size:10px;color:var(--stone);text-transform:uppercase;letter-spacing:.2em;margin-bottom:10px">Accent</div>
+        <div style="font-family:var(--display);font-size:20px;color:#6E1E2B">Oxblood on Porcelain</div>
+        <div style="font-size:11px;color:#8A8178;margin-top:6px">Eyebrows, links, labels</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: TYPOGRAPHY -->
+  <div class="section">
+    <div class="double-rule"></div>
+    <span class="section-num">03 /</span>&nbsp;&nbsp;<span class="eyebrow">Typography</span>
+    <p style="margin-top:16px;color:var(--stone);font-size:15px;max-width:560px">Two typefaces only. Bodoni Moda for everything editorial and display. Outfit for interface, body, and labels. Never substitute another font — consistency is the brand.</p>
+
+    <div class="type-block">
+      <div class="type-meta">
+        <span><strong>Bodoni Moda</strong> — Display &amp; Editorial</span>
+        <span>Google Fonts · Free</span>
+        <span>Canva name: <strong>Bodoni Moda</strong></span>
+      </div>
+      <div class="type-scale">
+        <div class="scale-row">
+          <span class="scale-size">700 · 72px</span>
+          <div style="font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,72px);line-height:1.05">What To Wear Post</div>
+        </div>
+        <div class="scale-row">
+          <span class="scale-size">600 · 46px</span>
+          <div style="font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,46px);line-height:1.1">Seven sections. One promise.</div>
+        </div>
+        <div class="scale-row">
+          <span class="scale-size">400i · 32px</span>
+          <div style="font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(22px,3vw,32px);line-height:1.35;color:var(--stone)">"Fashion is more than clothing."</div>
+        </div>
+        <div class="scale-row">
+          <span class="scale-size">600 · 22px</span>
+          <div style="font-family:var(--display);font-weight:600;font-size:22px">Fashion Advice &nbsp;·&nbsp; Occasion Dressing &nbsp;·&nbsp; Trends</div>
+        </div>
+        <div class="scale-row">
+          <span class="scale-size">400i · 14px</span>
+          <div style="font-family:var(--display);font-style:italic;font-size:14px;color:var(--stone)">This season's front-page look &nbsp;·&nbsp; Captions, figcaptions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-block">
+      <div class="type-meta">
+        <span><strong>Outfit</strong> — Interface &amp; Body</span>
+        <span>Google Fonts · Free</span>
+        <span>Canva name: <strong>Outfit</strong></span>
+      </div>
+      <div class="type-scale">
+        <div class="scale-row">
+          <span class="scale-size">300 · 17px</span>
+          <div style="font-family:var(--body);font-weight:300;font-size:17px;line-height:1.65;max-width:500px">We've all stood in front of the wardrobe asking it. What To Wear Post answers it — with outfit inspiration, trend breakdowns, beauty picks and honest shopping guides that work in real life.</div>
+        </div>
+        <div class="scale-row">
+          <span class="scale-size">500 · 12px</span>
+          <div style="font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--oxblood)">Occasion Dressing &nbsp;·&nbsp; Eyebrow label treatment</div>
+        </div>
+        <div class="scale-row">
+          <span class="scale-size">500 · 13px</span>
+          <div style="font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Navigation &nbsp;·&nbsp; Fashion &nbsp;·&nbsp; Occasions &nbsp;·&nbsp; Latest</div>
+        </div>
+        <div class="scale-row">
+          <span class="scale-size">500 · 13px</span>
+          <span class="specimen-btn">Read today's edition</span>
+        </div>
+        <div class="scale-row">
+          <span class="scale-size">300 · 14px</span>
+          <div style="font-size:14px;color:var(--stone)">Card body, guide excerpts, metadata, captions at small size</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: BRAND ELEMENTS -->
+  <div class="section">
+    <div class="double-rule"></div>
+    <span class="section-num">04 /</span>&nbsp;&nbsp;<span class="eyebrow">Brand Elements</span>
+    <p style="margin-top:16px;color:var(--stone);font-size:15px;max-width:540px">These five recurring devices give WTWP its newspaper authority. Use them consistently — they are the brand's punctuation.</p>
+    <div class="element-grid">
+      <div class="element-cell">
+        <div class="element-title">The Double Rule</div>
+        <div class="demo-double-rule"></div>
+        <p style="font-size:13px;color:var(--stone);margin-top:12px">3px double border in Ink. Used to open every major section and as the masthead base. Never use a single rule for section breaks.</p>
+        <code style="display:block;margin-top:12px;font-size:12px;background:rgba(27,22,17,.05);padding:8px 12px;color:var(--stone)">border-top: 3px double #1B1611</code>
+      </div>
+      <div class="element-cell">
+        <div class="element-title">Eyebrow Label</div>
+        <div class="demo-eyebrow">Occasion Dressing</div>
+        <div class="demo-champagne-bar"></div>
+        <p style="font-size:13px;color:var(--stone);margin-top:12px">Outfit Medium, 12px, 0.24em letter-spacing, ALL CAPS, Oxblood. Always precedes a heading. Never standalone.</p>
+        <code style="display:block;margin-top:12px;font-size:12px;background:rgba(27,22,17,.05);padding:8px 12px;color:var(--stone)">font: 500 12px Outfit · #6E1E2B · ls: .24em</code>
+      </div>
+      <div class="element-cell">
+        <div class="element-title">The ✦ Mark</div>
+        <div class="demo-mark">✦</div>
+        <p style="font-size:13px;color:var(--stone);margin-top:12px">The WTWP signature glyph. Used in confirmation messages, dividers, and as a list marker for positive brand moments. Always in Oxblood.</p>
+        <code style="display:block;margin-top:12px;font-size:12px;background:rgba(27,22,17,.05);padding:8px 12px;color:var(--stone)">Unicode: ✦ (U+2726) · Colour: #6E1E2B</code>
+      </div>
+      <div class="element-cell">
+        <div class="element-title">Pillar Numerals</div>
+        <div class="demo-numerals">i.&nbsp; ii.&nbsp; iii.&nbsp; iv.&nbsp; v.</div>
+        <p style="font-size:13px;color:var(--stone);margin-top:12px">Bodoni Moda Italic, used to number content pillars and editorial sections. Oxblood. Always followed by a full stop.</p>
+        <code style="display:block;margin-top:12px;font-size:12px;background:rgba(27,22,17,.05);padding:8px 12px;color:var(--stone)">Bodoni Moda Italic · 24px · #6E1E2B</code>
+      </div>
+      <div class="element-cell" style="grid-column:1/-1">
+        <div class="element-title">The Tagline — Full treatment</div>
+        <div style="text-align:center;padding:28px 0;border-top:3px double var(--ink);border-bottom:3px double var(--ink)">
+          <div style="font-family:var(--display);font-weight:700;font-size:32px">What To Wear Post</div>
+          <div style="font-size:11px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:var(--oxblood);margin-top:10px">The Online Fashion Newspaper</div>
+        </div>
+        <p style="font-size:13px;color:var(--stone);margin-top:16px">The masthead treatment: wordmark centred, double-rule top and bottom, tagline in Oxblood below. This is the brand's most formal mark — used for the website masthead and premium branded content.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: VOICE & TONE -->
+  <div class="section">
+    <div class="double-rule"></div>
+    <span class="section-num">05 /</span>&nbsp;&nbsp;<span class="eyebrow">Voice &amp; Tone</span>
+    <p style="margin-top:16px;color:var(--stone);font-size:15px;max-width:540px">WTWP sounds like a warm, knowledgeable stylish friend — not a distant editor, not a budget bargain hunter. Premium but human. Aspirational but practical.</p>
+    <div class="voice-grid">
+      <div class="voice-cell">
+        <div class="eyebrow">Editorial</div>
+        <div class="voice-word">Authoritative</div>
+        <p style="font-size:13px;color:var(--stone);margin-top:10px">Confident, informed, specific. We give real guidance, not vague suggestions.</p>
+      </div>
+      <div class="voice-cell">
+        <div class="eyebrow">Approachable</div>
+        <div class="voice-word">Warm</div>
+        <p style="font-size:13px;color:var(--stone);margin-top:10px">We talk to readers, not at them. Friendly, direct, never condescending.</p>
+      </div>
+      <div class="voice-cell">
+        <div class="eyebrow">Practical</div>
+        <div class="voice-word">Useful</div>
+        <p style="font-size:13px;color:var(--stone);margin-top:10px">Every sentence earns its place. Clear, actionable, real-world applicable.</p>
+      </div>
+    </div>
+    <div class="voice-copy-grid">
+      <div class="voice-copy-cell say">
+        <div class="voice-col-head say">✦ &nbsp;We say</div>
+        <ul>
+          <li>"From register office to black tie."</li>
+          <li>"Never wonder what to wear again."</li>
+          <li>"The luxury look for less."</li>
+          <li>"Runway to reality."</li>
+          <li>"Dressed right, every single time."</li>
+          <li>"Practical, confidence-building style advice."</li>
+        </ul>
+      </div>
+      <div class="voice-copy-cell dont">
+        <div class="voice-col-head dont">— &nbsp;We don't say</div>
+        <ul>
+          <li>"Amazing deals you won't believe!"</li>
+          <li>"Your one-stop fashion destination."</li>
+          <li>"Trendy picks for fashionistas."</li>
+          <li>"Shop till you drop."</li>
+          <li>"Check out our latest content."</li>
+          <li>"We are passionate about fashion."</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: SOCIAL MEDIA SPECS -->
+  <div class="section">
+    <div class="double-rule"></div>
+    <span class="section-num">06 /</span>&nbsp;&nbsp;<span class="eyebrow">Social Media Specifications</span>
+    <p style="margin-top:16px;color:var(--stone);font-size:15px;max-width:560px">Exact dimensions for every platform. All text should stay within the safe zone (inner 80% of the canvas). Profile images should use the WTWP icon mark on Oxblood or Ink background.</p>
+
+    <div class="platform-grid">
+
+      <!-- Instagram -->
+      <div class="platform-card">
+        <div class="platform-card-head"><div class="p-name">Instagram — Square Post</div></div>
+        <div class="platform-preview">
+          <div class="format-rect" style="width:120px;height:120px">
+            <strong>1080 × 1080</strong><span>Square · 1:1</span>
+          </div>
+        </div>
+        <div class="platform-body">
+          <table>
+            <tr><td>Size</td><td>1080 × 1080 px</td></tr>
+            <tr><td>Format</td><td>JPG or PNG</td></tr>
+            <tr><td>Max file</td><td>8 MB</td></tr>
+            <tr><td>Safe zone</td><td>Centre 864 × 864</td></tr>
+            <tr><td>Use for</td><td>Feed posts, carousels</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-card-head"><div class="p-name">Instagram — Portrait Post</div></div>
+        <div class="platform-preview">
+          <div class="format-rect" style="width:90px;height:112px">
+            <strong>1080 × 1350</strong><span>4:5 ratio</span>
+          </div>
+        </div>
+        <div class="platform-body">
+          <table>
+            <tr><td>Size</td><td>1080 × 1350 px</td></tr>
+            <tr><td>Format</td><td>JPG or PNG</td></tr>
+            <tr><td>Max file</td><td>8 MB</td></tr>
+            <tr><td>Safe zone</td><td>Centre 864 × 1080</td></tr>
+            <tr><td>Use for</td><td>Outfit flatlays, covers</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-card-head"><div class="p-name">Instagram — Story &amp; Reels</div></div>
+        <div class="platform-preview">
+          <div class="format-rect" style="width:60px;height:107px">
+            <strong>1080</strong><strong>× 1920</strong><span>9:16 ratio</span>
+          </div>
+        </div>
+        <div class="platform-body">
+          <table>
+            <tr><td>Size</td><td>1080 × 1920 px</td></tr>
+            <tr><td>Format</td><td>JPG, PNG, MP4</td></tr>
+            <tr><td>Duration</td><td>Up to 60 sec (Reels)</td></tr>
+            <tr><td>Safe zone</td><td>Avoid top/bottom 250px</td></tr>
+            <tr><td>Use for</td><td>Behind scenes, polls, quick tips</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-card-head"><div class="p-name">Pinterest — Standard Pin</div></div>
+        <div class="platform-preview">
+          <div class="format-rect" style="width:80px;height:120px">
+            <strong>1000 × 1500</strong><span>2:3 ratio</span>
+          </div>
+        </div>
+        <div class="platform-body">
+          <table>
+            <tr><td>Size</td><td>1000 × 1500 px</td></tr>
+            <tr><td>Format</td><td>JPG or PNG</td></tr>
+            <tr><td>Max file</td><td>20 MB</td></tr>
+            <tr><td>Title</td><td>Up to 100 chars</td></tr>
+            <tr><td>Use for</td><td>Outfit pins, style guides, product roundups</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-card-head"><div class="p-name">YouTube — Thumbnail</div></div>
+        <div class="platform-preview">
+          <div class="format-rect" style="width:128px;height:72px">
+            <strong>1280 × 720</strong><span>16:9 · HD</span>
+          </div>
+        </div>
+        <div class="platform-body">
+          <table>
+            <tr><td>Size</td><td>1280 × 720 px</td></tr>
+            <tr><td>Format</td><td>JPG, PNG, GIF, BMP</td></tr>
+            <tr><td>Max file</td><td>2 MB</td></tr>
+            <tr><td>Safe zone</td><td>Keep text in centre 70%</td></tr>
+            <tr><td>Use for</td><td>Every video — critical for CTR</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-card-head"><div class="p-name">X / Twitter — Profile</div></div>
+        <div class="platform-preview">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="format-rect" style="width:64px;height:64px;border-radius:50%">
+              <strong style="font-size:9px">400 × 400</strong>
+            </div>
+          </div>
+        </div>
+        <div class="platform-body">
+          <table>
+            <tr><td>Profile</td><td>400 × 400 px (circle crop)</td></tr>
+            <tr><td>Header</td><td>1500 × 500 px</td></tr>
+            <tr><td>Format</td><td>JPG or PNG</td></tr>
+            <tr><td>Profile tip</td><td>Icon mark on Oxblood bg</td></tr>
+            <tr><td>Header tip</td><td>Wordmark + tagline centred</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="platform-card span2">
+        <div class="platform-card-head"><div class="p-name">YouTube — Channel Art</div></div>
+        <div class="platform-preview" style="padding:28px">
+          <div class="format-rect" style="width:100%;max-width:480px;height:90px;position:relative">
+            <div style="position:absolute;inset:0;border:2px dashed rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center">
+              <span style="font-size:9px;color:rgba(255,255,255,.6);letter-spacing:.1em;text-transform:uppercase">Safe zone: 1546 × 423 (visible on all devices)</span>
+            </div>
+            <strong style="position:relative;z-index:1">2560 × 1440 px</strong>
+          </div>
+        </div>
+        <div class="platform-body">
+          <table>
+            <tr><td>Canvas size</td><td>2560 × 1440 px (design here)</td></tr>
+            <tr><td>Safe zone</td><td>1546 × 423 px centred (all devices see this)</td></tr>
+            <tr><td>TV safe</td><td>2560 × 1440 full bleed used on TVs</td></tr>
+            <tr><td>Format</td><td>PNG or JPG · Max 6 MB</td></tr>
+            <tr><td>Content</td><td>Wordmark + tagline + posting schedule in safe zone</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="platform-card wide">
+        <div class="platform-card-head"><div class="p-name">Facebook — Cover Photo</div></div>
+        <div class="platform-preview">
+          <div class="format-rect" style="width:280px;height:104px">
+            <strong>820 × 312 px</strong><span>Desktop crop</span>
+          </div>
+        </div>
+        <div class="platform-body">
+          <table>
+            <tr><td>Desktop</td><td>820 × 312 px displayed</td></tr>
+            <tr><td>Mobile</td><td>640 × 360 px displayed (design for this)</td></tr>
+            <tr><td>Recommended</td><td>1200 × 675 px canvas (fits both)</td></tr>
+            <tr><td>Profile photo</td><td>170 × 170 px on desktop · 128 × 128 on mobile</td></tr>
+            <tr><td>Safe zone</td><td">Keep all key content inside centre 640 × 312</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Profile image note -->
+    <div style="margin-top:28px;padding:20px 24px;border:1px solid var(--champagne);background:rgba(231,220,201,.15);display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div class="mark-icon" style="flex-shrink:0"><span>W</span></div>
+      <div>
+        <div style="font-weight:500;font-size:15px">Consistent profile image across all platforms</div>
+        <p style="font-size:13.5px;color:var(--stone);margin-top:4px">Use the WTWP "W" icon mark on an Oxblood (#6E1E2B) background for all circular profile images. For square crops (YouTube, Pinterest) use a small amount of padding around the W so it doesn't get clipped. Never use a photo — use the icon mark for brand consistency.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: CANVA SETUP GUIDE -->
+  <div class="section">
+    <div class="double-rule"></div>
+    <span class="section-num">07 /</span>&nbsp;&nbsp;<span class="eyebrow">Canva Brand Kit Setup</span>
+    <p style="margin-top:16px;color:var(--stone);font-size:15px;max-width:560px">One-time setup. After this, every new Canva design you create will auto-apply your colours and fonts. Requires Canva Pro.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">i.</div>
+        <div class="step-body">
+          <h3>Open Brand Kit</h3>
+          <p>In Canva, click your account name (top left) → <strong>Brand Kit</strong> → <strong>Create a Brand Kit</strong>. Name it "WTWP — What To Wear Post".</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">ii.</div>
+        <div class="step-body">
+          <h3>Upload your logo / wordmark</h3>
+          <p>Click <strong>Add logo</strong> and upload a PNG with transparent background. Upload three versions: (1) dark text on transparent, (2) white text on transparent, (3) white "W" mark on Oxblood square. Use a tool like remove.bg if needed to create the transparent versions.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">iii.</div>
+        <div class="step-body">
+          <h3>Add brand colours</h3>
+          <p>Click <strong>Add a colour</strong> and enter each hex code below. Label each one so you know what it's for.</p>
+          <div class="color-chips">
+            <div class="chip" onclick="copyHex('#FAF8F4','Porcelain')"><div class="chip-dot" style="background:#FAF8F4;border:1px solid #ddd"></div><span>Porcelain</span><span class="chip-hex">#FAF8F4</span></div>
+            <div class="chip" onclick="copyHex('#1B1611','Ink')"><div class="chip-dot" style="background:#1B1611"></div><span>Ink</span><span class="chip-hex">#1B1611</span></div>
+            <div class="chip" onclick="copyHex('#6E1E2B','Oxblood')"><div class="chip-dot" style="background:#6E1E2B"></div><span>Oxblood</span><span class="chip-hex">#6E1E2B</span></div>
+            <div class="chip" onclick="copyHex('#54141F','Oxblood Deep')"><div class="chip-dot" style="background:#54141F"></div><span>Oxblood Deep</span><span class="chip-hex">#54141F</span></div>
+            <div class="chip" onclick="copyHex('#E7DCC9','Champagne')"><div class="chip-dot" style="background:#E7DCC9;border:1px solid #ddd"></div><span>Champagne</span><span class="chip-hex">#E7DCC9</span></div>
+            <div class="chip" onclick="copyHex('#8A8178','Stone')"><div class="chip-dot" style="background:#8A8178"></div><span>Stone</span><span class="chip-hex">#8A8178</span></div>
+            <div class="chip" onclick="copyHex('#C9808D','Rose')"><div class="chip-dot" style="background:#C9808D"></div><span>Rose</span><span class="chip-hex">#C9808D</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">iv.</div>
+        <div class="step-body">
+          <h3>Set brand fonts</h3>
+          <p>Under <strong>Brand fonts</strong>, click <strong>Add a font</strong>. Both are free on Google Fonts and available directly in Canva's font search.</p>
+          <div class="step-detail">
+            <div style="margin-bottom:10px"><strong>Heading font:</strong> Search <code>Bodoni Moda</code> → select weight <code>SemiBold 600</code> as default heading. Also save <code>Bold 700</code> for the wordmark and <code>Regular Italic 400</code> for pull quotes.</div>
+            <div><strong>Body / subheading font:</strong> Search <code>Outfit</code> → select <code>Light 300</code> for body text and <code>Medium 500</code> for labels and navigation.</div>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">v.</div>
+        <div class="step-body">
+          <h3>Set brand voice (optional but recommended)</h3>
+          <p>In the Brand Kit, find <strong>Brand voice</strong> and paste the following so Canva's AI writes in your tone:</p>
+          <div class="step-detail">What To Wear Post is a premium fashion media brand — "The Online Fashion Newspaper." Our voice is warm, authoritative, and practical. We speak like a knowledgeable stylish friend. We never use hype, exclamation marks, or vague superlatives. We are confident and specific. Example: "From register office to black tie — dressed right, every single time."</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">vi.</div>
+        <div class="step-body">
+          <h3>Create your first template</h3>
+          <p>Build one Instagram post template (1080×1080px) using your brand colours and fonts, then click <strong>Save as template</strong> to your Brand Kit. Do the same for Instagram Story, Pinterest Pin, and YouTube Thumbnail. You'll never start from a blank canvas again.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: SCALE.GG UPLOAD GUIDE -->
+  <div class="section">
+    <div class="double-rule"></div>
+    <span class="section-num">08 /</span>&nbsp;&nbsp;<span class="eyebrow">Scale.gg — Uploading your website</span>
+    <p style="margin-top:16px;color:var(--stone);font-size:15px;max-width:560px">Your website is one <code style="font-size:13px;background:rgba(27,22,17,.06);padding:2px 6px">.html</code> file. Scale.gg hosts it on your domain in a few clicks — no FTP, no server, no code knowledge needed.</p>
+    <div class="upload-steps">
+      <div class="upload-step">
+        <div class="upload-num">1</div>
+        <div><p><strong>Log in to Scale.gg</strong> and navigate to <strong>Sites</strong> in the left sidebar.</p></div>
+      </div>
+      <div class="upload-step">
+        <div class="upload-num">2</div>
+        <div><p>Select your site (whattowearpost.com) → click <strong>Pages</strong> at the top of the screen.</p></div>
+      </div>
+      <div class="upload-step">
+        <div class="upload-num">3</div>
+        <div><p>Click <strong>Upload HTML Page</strong> (or <strong>Upload New HTML Page</strong>). Give it the page name "Homepage" and set the slug to <code style="font-size:13px;background:rgba(27,22,17,.06);padding:2px 5px">/</code> (forward slash = root of your domain).</p></div>
+      </div>
+      <div class="upload-step">
+        <div class="upload-num">4</div>
+        <div><p>Click the upload area, select your <strong>wtwp-production.html</strong> file, then click <strong>Confirm &amp; Preview</strong> to check it looks correct.</p></div>
+      </div>
+      <div class="upload-step">
+        <div class="upload-num">5</div>
+        <div><p>Click <strong>Publish</strong>. Your site is live on whattowearpost.com immediately.</p></div>
+      </div>
+      <div class="upload-step">
+        <div class="upload-num">6</div>
+        <div><p><strong>To update later:</strong> Edit the HTML file on your computer, then go back to Pages → click the <strong>⋮ menu</strong> beside Homepage → <strong>Upload New Version</strong>. Same URL, updated content, no downtime.</p></div>
+      </div>
+    </div>
+    <div class="upload-note">
+      <strong>Important: serve via a web server, not by double-clicking the file</strong>
+      When you double-click the HTML file on your computer, it opens as a local file (file://) — the Blogger auto-feed and YouTube player won't work in this mode. Always preview through Scale.gg's preview button, or run a local server (VS Code Live Server, or drag into a browser via localhost). Once published on your domain everything works correctly.
+    </div>
+  </div>
+
+  <!-- SECTION 9: DO / DON'T -->
+  <div class="section">
+    <div class="double-rule"></div>
+    <span class="section-num">09 /</span>&nbsp;&nbsp;<span class="eyebrow">Brand Usage Rules</span>
+    <div class="rules-grid">
+      <div class="rules-col do">
+        <h3>Do ✦</h3>
+        <ul>
+          <li>Use Bodoni Moda for all headlines and the wordmark</li>
+          <li>Keep the eyebrow label in Oxblood, ALL CAPS, 12px</li>
+          <li>Use the double-rule to separate major sections</li>
+          <li>Keep text inside the safe zone on all social formats</li>
+          <li>Use the ✦ mark for positive confirmations and list items</li>
+          <li>Pair Oxblood backgrounds with white text only</li>
+          <li>Use the W icon mark for all circular profile photos</li>
+          <li>Include the tagline "The Online Fashion Newspaper" on branded headers</li>
+          <li>Keep your Canva brand kit updated when any colour changes</li>
+        </ul>
+      </div>
+      <div class="rules-col dont">
+        <h3>Don't —</h3>
+        <ul>
+          <li>Stretch, rotate, or skew the wordmark</li>
+          <li>Use Oxblood text on dark backgrounds (use Rose #C9808D instead)</li>
+          <li>Use rounded corners — the brand is square and editorial</li>
+          <li>Use more than two typefaces in a single design</li>
+          <li>Add drop shadows or gradients to the wordmark</li>
+          <li>Use champagne or stone as background colours</li>
+          <li>Mix the primary and reversed wordmarks in one composition</li>
+          <li>Use hype language, excessive punctuation, or emoji in brand copy</li>
+          <li>Place the wordmark over busy photography without an overlay</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="kit-footer">
+    <span class="logo">What To Wear Post</span>
+    <span>Brand Guidelines v1.0 &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; Confidential</span>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+function copyHex(hex, name) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(hex).then(function(){
+      showToast("Copied " + hex + " (" + name + ")");
+    }).catch(function(){
+      fallbackCopy(hex, name);
+    });
+  } else {
+    fallbackCopy(hex, name);
+  }
+}
+function fallbackCopy(hex, name) {
+  var t = document.createElement("textarea");
+  t.value = hex;
+  t.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+  document.body.appendChild(t);
+  t.select();
+  try { document.execCommand("copy"); showToast("Copied " + hex + " (" + name + ")"); }
+  catch(e) { showToast("Select and copy: " + hex); }
+  document.body.removeChild(t);
+}
+var toastTimer;
+function showToast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+</script>
+</body>
+</html>
